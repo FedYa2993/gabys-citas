@@ -1,0 +1,2 @@
+:root{--font-body:'DM Sans', system-ui, sans-serif;--font-head:'Fraunces', Georgia, serif;--bg:#FBF7F6;--surface:#FFFFFF;--surface-2:#F5E8E8;--text:#3A2530;--muted:#6A5C62;--accent:#B8285A;--accent-dark:#8E1C45;--accent-text:#FFFFFF;--line:#EADDDD;--ochre:#D9AE9E;--soft:#F2C9D3;--hero-bg:#3A2530;--hero-text:#FFFFFF;--hero-eyebrow:#F2C9D3;--hero-muted:#EADDDD;--ok:#2F7A55;--err:#B3261E;--telegram:#1C78AA;--radius:16px;--radius-sm:10px;--gap:16px;--shadow:0 8px 28px rgba(42,33,37,.08)}
+body{font-family:var(--font-body)}

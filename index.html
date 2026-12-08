@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF7F6">
+<link rel="icon" href="data:,">
+<title>Gaby·s Studio — reservas en piloto automático</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --accent: #B8285A; --accent-dark: #8E1C45; --hero-bg: #3A2530; --line: #EADDDD; --bg: #FBF7F6; --surface: #FFFFFF; --surface-2: #F5E8E8; --text: #3A2530; --muted: #6A5C62; --ochre: #D9AE9E; --soft: #F2C9D3; --paper: #FFFFFF; --hero-text: #FFFFFF; --hero-eyebrow: #F2C9D3; --hero-muted: #EADDDD; --ok: #2F7A55; --err: #B3261E; --telegram: #1C78AA; --radius: 16px; --radius-sm: 10px; --gap: 16px; --shadow: 0 8px 28px rgba(42,33,37,.08); --font-head: 'Fraunces', Georgia, serif; --font-body: 'DM Sans', system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 17px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: .01em; }
+h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1.06; }
+h2 { font-size: clamp(28px, 4.8vw, 44px); line-height: 1.1; }
+h3 { font-size: 23px; line-height: 1.15; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 3px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+section { padding: clamp(48px, 8vw, 96px) 0; }
+section.alt { background: var(--surface-2); }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; color: var(--accent-dark); font-weight: 600; margin-bottom: 12px; }
+.lead { font-size: clamp(17px, 2.3vw, 21px); color: var(--text); max-width: 40em; margin-top: 14px; }
+.head { margin-bottom: clamp(24px, 4vw, 40px); }
+
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 18px; height: 62px; }
+.logo { font-family: var(--font-head); font-weight: 600; font-size: 24px; letter-spacing: .02em; text-decoration: none; flex: 0 0 auto; }
+.logo small { display: block; font: 600 8px/1 var(--font-body); letter-spacing: .34em; color: var(--muted); margin-top: 2px; }
+.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { white-space: nowrap; text-decoration: none; font-size: 14px; padding: 8px 12px; border-radius: var(--radius-sm); color: var(--muted); }
+.nav a:hover { background: var(--surface-2); color: var(--text); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: var(--radius); background: var(--text); color: var(--surface); font-weight: 600; text-decoration: none; transition: background .2s, transform .15s; border: 0; font-size: 16px; }
+.btn:hover { background: var(--accent-dark); }
+.btn:active { transform: scale(.98); }
+.btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
+.btn.ghost:hover { background: var(--surface-2); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+.hero { position: relative; overflow: hidden; overflow-x: clip; background: var(--hero-bg); color: var(--hero-text); padding-top: clamp(36px, 6vw, 72px); }
+.hero > .wrap { position: relative; z-index: 1; max-width: 1240px; }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) 750px; gap: 40px; align-items: center; }
+.hero .lead { color: var(--hero-muted); }
+.hero h1 { font-size: clamp(38px, 5.6vw, 58px); line-height: 1.06; letter-spacing: -.01em; }
+.hero h1 em { color: var(--hero-eyebrow); }
+.hero .eyebrow { color: var(--hero-eyebrow); }
+.hero .badge { background: var(--accent-dark); color: #fff; }
+.hero .pics .dev { border-color: #fff; background: #fff; }
+.hero .btn { padding: 0 20px; background: var(--accent); color: #fff; border: 1.5px solid var(--accent); }
+.hero .btn:hover { background: #fff; color: var(--text); border-color: #fff; }
+.hero .btn.ghost { background: transparent; color: #fff; border-color: var(--hero-muted); }
+.hero .btn.ghost:hover { background: #fff; color: var(--text); border-color: #fff; }
+.badge { display: inline-block; background: var(--text); color: var(--surface); border-radius: var(--radius-sm); padding: 7px 16px; font-size: 13px; margin-bottom: 18px; }
+.pics { display: flex; align-items: stretch; gap: 16px; padding: 0; min-width: 0; }
+.pics .dsk { flex: 0 0 441px; min-width: 0; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; border: 6px solid #fff; background: #fff; box-shadow: var(--shadow); }
+.pics .dsk .dots { display: flex; gap: 6px; padding: 9px 12px; background: var(--surface-2); }
+.pics .dsk .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.pics .dsk .vw { flex: 1; position: relative; overflow: hidden; }
+.pics .dsk img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.pics .dev { flex: 0 0 293px; border: 6px solid var(--text); border-radius: var(--radius); background: var(--text); overflow: hidden; box-shadow: var(--shadow); }
+.pics .dev img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 18px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.g5 .item b { font-size: 16.5px; }
+.g5 .item p { font-size: 14.5px; }
+.ico svg { width: 24px; height: 24px; fill: none; stroke: var(--accent-dark); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.item { display: flex; flex-direction: column; }
+.item .ico { width: 46px; height: 46px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+.item b { display: block; font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
+.item p { color: var(--text); font-size: 15.5px; }
+.item .win { display: block; margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent-dark); }
+ul.list { list-style: none; padding: 0; display: grid; gap: 12px; }
+ul.list li { position: relative; padding-left: 28px; font-size: 16.5px; }
+ul.list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 14px; border-radius: 50%; background: var(--surface-2); border: 4px solid var(--accent); box-sizing: border-box; }
+.callout { background: var(--surface-2); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 16px 20px; font-size: 16.5px; margin-bottom: 24px; }
+
+.calc { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
+.calc label { display: grid; grid-template-columns: 1fr 104px; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.calc input { width: 100%; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font: inherit; text-align: right; color: var(--text); }
+.calc input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.big { font-family: var(--font-head); font-size: clamp(40px, 8vw, 64px); line-height: 1; color: var(--accent); }
+.note { font-size: 13.5px; color: var(--muted); }
+.res { display: grid; gap: 0; align-content: center; }
+.res > div { padding: 22px 0 6px; border-top: 1px solid var(--line); }
+.res > div:first-child { border-top: 0; padding-top: 0; }
+.res > div:last-child { padding-bottom: 0; }
+.res .note { display: block; margin-bottom: 8px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+.steps .card { position: relative; padding-top: 58px; }
+.steps .card::before { counter-increment: s; content: counter(s); position: absolute; top: 18px; left: 24px; font-family: var(--font-head); font-size: 38px; color: var(--accent); line-height: 1; }
+.steps b { display: block; font-size: 18px; margin-bottom: 6px; }
+.steps p { color: var(--text); font-size: 15px; }
+
+.shots { container-type: inline-size; width: min(1240px, 100vw - 40px); position: relative; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 290fr 376fr 522fr; gap: 26px; align-items: start; margin-top: 44px; --h: 49.11cqw; }
+.shots figure { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.shots .frame { height: var(--h); display: flex; flex-direction: column; overflow: hidden; }
+.shots .browser { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.shots .browser .dots { flex: none; height: 32px; box-sizing: border-box; align-items: center; padding-top: 0; padding-bottom: 0; }
+.shots .browser img { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: top; }
+.shots .crop { flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--surface); }
+.shots .crop img { display: block; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: top; }
+.phone { padding: 8px; border-radius: 30px; background: var(--text); box-shadow: var(--shadow); position: relative; }
+.phone img { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; border-radius: 22px; object-fit: cover; object-position: top; }
+.after { max-width: 640px; margin: 16px auto 0; text-align: center; font-size: 16.5px; color: var(--text); }
+.jr { align-items: stretch; }
+.jr .browser { display: flex; flex-direction: column; }
+.jr .browser img { width: 100%; height: auto; aspect-ratio: 560 / 564; object-fit: cover; object-position: top; }
+.jr .card { display: flex; }
+.jr .card .list, .asst .card .list { width: 100%; align-content: space-between; }
+
+.contact { display: grid; gap: 10px; margin-top: 18px; font-size: 17px; }
+.contact a, footer a, .note a { color: var(--accent-dark); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 1000px) {
+  .shots { width: 100%; left: 0; transform: none; grid-template-columns: minmax(0, 1fr); gap: 30px; --h: 609px; }
+  .shots figure { justify-self: center; width: 100%; }
+  .shots figure:nth-child(1) { max-width: 290px; }
+  .shots figure:nth-child(2) { max-width: 354px; }
+  .shots figure:nth-child(3) { max-width: 354px; }
+  .shots figure:nth-child(n+2) .frame { height: auto; }
+  .shots .browser img { flex: none; height: auto; aspect-ratio: 860 / 1400; }
+  .shots .crop { flex: none; overflow: hidden; }
+  .shots .crop img { width: 108%; height: auto; aspect-ratio: 840 / 1006; margin-left: -4%; }
+}
+}
+.pol { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.polcard { background: var(--text); color: #fff; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); display: grid; gap: 14px; max-width: 460px; width: 100%; }
+.polcard span { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--hero-eyebrow); }
+.polcard b { font-family: var(--font-head); font-size: clamp(24px, 4vw, 32px); font-weight: 600; line-height: 1.15; }
+.polcard p { color: var(--hero-muted); font-size: 16px; }
+.pr2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 18px; }
+.pr2 .card span { display: block; color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+.pr2 .card b { font-family: var(--font-head); font-size: clamp(30px, 5vw, 44px); font-weight: 600; line-height: 1.05; }
+@media (max-width: 800px) {
+  .pics { display: block; }
+  .pics .dsk { display: none; }
+  .pics .dev { flex: none; width: 293px; margin: 0 auto; }
+}
+@media (max-width: 900px) { .pol, .pr2 { grid-template-columns: 1fr; } }
+.cap { text-align: center; font-size: 14px; color: var(--muted); margin: 0; }
+
+.tgwrap { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch; margin-bottom: 34px; }
+.tgcol { display: flex; flex-direction: column; justify-content: center; }
+.tgcol .list { gap: 22px; }
+.tgcol .list li { font-size: 17.5px; line-height: 1.6; }
+.asst { align-items: stretch; }
+.asst .card { display: flex; }
+.tg { background: var(--surface-2); border-radius: var(--radius); padding: 16px; max-width: 460px; width: 100%; margin: 0; box-shadow: var(--shadow); }
+.tg .bar { background: var(--surface); border-radius: var(--radius); padding: 10px 14px; display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-weight: 600; font-size: 15px; }
+.tg .av { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-dark); color: var(--surface); display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; }
+.msg { padding: 11px 15px; border-radius: 12px; font-size: 15px; max-width: 88%; margin-bottom: 8px; line-height: 1.45; }
+.msg.me { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); margin-left: auto; border-bottom-right-radius: 3px; }
+.msg.bot { background: var(--surface); border-bottom-left-radius: 3px; }
+.msg small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.mi { width: 1.1em; height: 1.1em; vertical-align: -.2em; margin-right: 7px; fill: none; stroke: var(--accent-dark); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mi.r { margin: 0 0 0 4px; }
+.kb { display: grid; gap: 6px; margin: 0 0 12px; }
+.kb div { display: grid; grid-auto-flow: column; gap: 6px; grid-auto-columns: 1fr; }
+.kb span { background: color-mix(in srgb, var(--surface) 75%, transparent); border-radius: var(--radius-sm); text-align: center; padding: 9px 8px; font-size: 14px; color: var(--accent-dark); font-weight: 600; }
+
+.browser { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.browser .dots { display: flex; gap: 6px; padding: 10px 14px; background: var(--surface-2); }
+.browser .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.browser img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+
+.plan { display: flex; flex-direction: column; gap: 14px; }
+.plan .list { flex: 1 1 auto; align-content: space-between; }
+.plan .badge { align-self: flex-start; margin: 0; }
+.plan.pro { border: 2px solid var(--text); }
+.price { font-family: var(--font-head); font-size: clamp(30px, 6vw, 44px); line-height: 1; }
+.price small { font: 400 15px var(--font-body); color: var(--muted); }
+.tiers { display: grid; gap: 0; margin-top: 4px; }
+.tiers div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.tiers div b { white-space: nowrap; }
+
+.g3.three .card { display: grid; gap: 6px; align-content: start; }
+.fin { text-align: center; }
+.fin .lead { margin-left: auto; margin-right: auto; }
+footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .rv { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 1240px) {
+  .hero .grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero .pics { max-width: 750px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 900px) {
+  .hero .grid, .g2, .tgwrap, .calc { grid-template-columns: 1fr; }
+  .hero .grid { gap: 40px; }
+  .hero .pics { max-width: 750px; width: 100%; margin: 0 auto; }
+  .g3, .g4, .g5, .steps { grid-template-columns: 1fr 1fr; }
+  .shots { gap: 18px; }
+  .nav a:nth-child(4), .nav a:nth-child(5) { display: none; }
+}
+@media (max-width: 700px) {
+  .shots { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+}
+@media (max-width: 560px) {
+  .hero { padding-bottom: 32px; }
+  .pics { display: block; }
+  .pics .dsk { display: none; }
+  .pics .dev { flex: none; width: 74%; margin: 0 auto; border-width: 5px; border-radius: var(--radius); }
+  .pics .dev img { border-radius: var(--radius-sm); }
+  body { font-size: 16.5px; }
+  .wrap { padding: 0 18px; }
+  .g3, .g4, .g5, .steps { grid-template-columns: 1fr; }
+  .nav a { padding: 8px 10px; }
+  .nav a:not(:first-child) { display: none; }
+  .nav { overflow: visible; }
+  .top .wrap { justify-content: space-between; }
+  .btn { width: 100%; }
+  .card { padding: 20px; }
+  .calc label { grid-template-columns: 1fr 92px; }
+  .logo { font-size: 21px; }
+}
+@media print { .top { position: static; } .js .rv { opacity: 1; transform: none; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Gaby·s<small>STUDIO</small></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="demo/index.html"><b>Web de reservas ↗</b></a><a href="#how">Cómo funciona</a><a href="#assistant">Asistente</a><a href="#policy">Cancelación</a><a href="#owner">Para ti</a><a href="#pricing">Precio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="rv">
+      <span class="badge">Preparado en exclusiva para Gaby·s Studio</span>
+      <h1>Reservas que trabajan <em>por ti</em></h1>
+      <p class="lead">Tu clienta reserva sola en un minuto, recibe un recordatorio y cambia su cita con un toque. Ves cada reserva en Telegram, y una asistente responde a las dudas mientras tienes las manos ocupadas con otra clienta.</p>
+      <div class="row"><a class="btn" href="demo/index.html">Abre la web de reservas y pruébala</a><a class="btn ghost" href="#contact">Contacto</a></div>
+    </div>
+    <div class="pics rv"><div class="dsk"><div class="vw"><img src="demo/shots/hero-desktop.png" alt="Lista de servicios de Gaby·s Studio en un ordenador" width="1280" height="1746" loading="eager"></div></div><div class="dev"><img src="demo/shots/hero-phone.png" alt="Selector de hora de Gaby·s Studio en un móvil" width="840" height="1749" loading="eager"></div></div>
+  </div>
+</section>
+
+<section class="alt" id="pain">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">¿Te suena?</p><h2>Lo que puede estar costándote tiempo y clientas</h2></div>
+    <div class="g3">
+      <div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg></div><b>Mensajes sin respuesta</b><p>Una clienta escribe mientras Gaby tiene las manos ocupadas con otra. Cuando queda libre, la cita ya se ha reservado en otro sitio.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></div><b>Citas olvidadas</b><p>Una clienta no viene y no avisa. En un estudio de una sola persona, esa hora vacía no se recupera.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.5 5.8L4 16M4 20v-4h4"/></svg></div><b>Chats interminables</b><p>«¿Cuándo tienes hueco?», «¿Puedo cambiarla?». Cada vez te quita unos minutos del día.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 4v16M12 9h4"/></svg></div><b>Reservas en varios sitios</b><p>Mensajes, llamadas y notas sueltas. Es fácil perder una cita o dar la misma hora a dos clientas.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2"/></svg></div><b>Todo depende del teléfono</b><p>Hoy se reserva por teléfono o mensaje: no hay una web donde la clienta pueda mirar y elegir hora.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></div><b>Sin datos</b><p>De dónde llegan las clientas, cuántas no se presentan y cuánto cuesta: ahora mismo no puedes verlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Lo que puede costar</p><h2>Hagamos las cuentas con tus números</h2></div>
+    <p class="callout rv"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3"/></svg>Rellena los campos con cifras aproximadas de tu estudio. Los números mostrados son solo un ejemplo; cámbialos por los tuyos. El resultado sale en la misma unidad que tu ticket medio.</p>
+    <div class="calc rv">
+      <div class="card">
+        <label>Mensajes por semana<input id="a" type="number" inputmode="numeric" value="20" min="0"></label>
+        <label>De ellos, sin responder, %<input id="b" type="number" inputmode="numeric" value="25" min="0" max="100"></label>
+        <label>De ellos, habrían reservado, %<input id="c" type="number" inputmode="numeric" value="40" min="0" max="100"></label>
+        <label>No presentadas y cancelaciones tardías al mes<input id="d" type="number" inputmode="numeric" value="4" min="0"></label>
+        <label>Ticket medio (importe por visita)<input id="e" type="number" inputmode="numeric" value="50" min="0"></label>
+        <p class="note" style="padding-top:12px">Es un ejemplo a confirmar con tus cifras reales, no son datos del estudio.</p>
+      </div>
+      <div class="card res">
+        <div><span class="note">Se va a otros por responder tarde</span><div class="big" id="r1">0</div></div>
+        <div><span class="note">Perdido por no presentadas</span><div class="big" id="r2">0</div></div>
+        <div class="tot"><span class="note">Total al mes</span><div class="big" id="rt">0</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Cómo lo ve una clienta</p><h2>Sencillo y familiar, como cualquier reserva fácil</h2></div>
+    <div class="steps">
+      <div class="card rv"><b>Te encuentra en Facebook</b><p>Toca el enlace de reserva en tu página o en un mensaje.</p></div>
+<div class="card rv"><b>Elige una hora</b><p>Servicio y día. Ve solo las horas libres, así que nada se solapa.</p></div>
+<div class="card rv"><b>Recibe una confirmación</b><p>La reserva aparece al instante en tu Telegram.</p></div>
+<div class="card rv"><b>Llega a tiempo</b><p>Un recordatorio el día anterior. ¿No puede venir? Cambia o cancela con un toque.</p></div>
+    </div>
+    <div class="shots">
+      <figure class="rv"><div class="phone frame"><img src="demo/shots/shot-services.png" alt="Lista de servicios en un móvil" width="680" height="1400" loading="lazy"></div><figcaption class="cap">1. Reserva desde el móvil</figcaption></figure>
+      <figure class="rv"><div class="browser frame"><div class="dots"><i></i><i></i><i></i></div><img src="demo/shots/desktop-services.png" alt="Web de reservas en un ordenador" width="860" height="1400" loading="lazy"></div><figcaption class="cap">2. También en el ordenador</figcaption></figure>
+      <figure class="rv"><div class="browser frame"><div class="dots"><i></i><i></i><i></i></div><div class="crop"><img src="demo/shots/shot-agenda-s.png" alt="Diario de reservas de Gaby·s Studio" width="840" height="1006" loading="lazy"></div></div><figcaption class="cap">3. Tu diario, siempre a mano</figcaption></figure>
+    </div>
+    <div class="row rv" style="justify-content:center;margin-top:32px"><a class="btn" href="demo/index.html">Abre la web de reservas y reserva</a></div>
+    <p class="after rv">Pulsa el botón y reserva tú misma: servicio y hora. En la demo no se guarda nada. En tu estudio la reserva se guarda y recibes un aviso al instante con el nombre y el teléfono de la clienta.</p>
+  </div>
+</section>
+
+<section id="bot">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Asistente de Telegram para clientas</p><h2>Lo que recibe la clienta y lo que te aporta a ti</h2></div>
+    <div class="tgwrap">
+      <div class="tg rv">
+        <div class="bar"><span class="av">G</span>Gaby·s Studio · asistente (ejemplo)</div>
+        <div class="msg bot"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.7 2.7L16 9.5"/></svg><b>Reserva confirmada</b><br>Uñas de gel<br>Con: Gaby<br>Fecha y hora a confirmar<br>C. Virgen de la Paloma 20, bajo 2, Torrevieja</div>
+        <div class="kb"><div><span>Cambiar</span><span>Cancelar</span></div></div>
+        <div class="msg bot"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>Recordatorio de tu cita<br>Uñas de gel, Gaby<br>Mañana<br><small>Cancela con al menos 24 horas de antelación; la no presentación se cobra el 50 %.</small></div>
+        <div class="kb"><div><span>Iré <svg class="mi r" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.7 2.7L16 9.5"/></svg></span></div><div><span>Cambiar</span><span>Cancelar</span></div></div>
+        <div class="msg me">¿Hacéis pestañas 4D?</div>
+        <div class="msg bot"><small>Asistente</small>Sí, Gaby hace pestañas 4D. El precio está a confirmar. Para reservar, pulsa «Reservar» en el menú.</div>
+        <div class="kb"><div><span><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3"/></svg>Reservar</span></div><div><span><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>Sin ofertas</span></div></div>
+      </div>
+      <div class="rv tgcol">
+        <h3 style="margin-bottom:14px">Así se ve la asistente en Telegram</h3>
+        <ul class="list">
+          <li>La confirmación llega justo después de reservar.</li>
+          <li>El día anterior, el bot te recuerda la cita y ofrece tres botones.</li>
+          <li>La clienta pregunta por escrito y la asistente responde en segundos.</li>
+          <li>¿Quiere volver? Elige servicio y hora en el propio chat.</li>
+          <li>Se entera la primera de las promociones y puede desactivarlas con un toque.</li>
+          <li>¿Necesita a una persona? El mensaje te llega a ti y tu respuesta aparece en el mismo chat.</li>
+        </ul>
+        <p class="callout" style="margin:28px 0 0"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Pon el enlace de reserva en tu página de Facebook y en tu ficha de Google Maps, en «Sitio web».</p>
+      </div>
+    </div>
+    <div class="g5">
+      <div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.7 2.7L16 9.5"/></svg></div><b>Confirmación de reserva</b><p>Justo al reservar: qué, cuándo y la dirección.</p><span class="win">→ menos malentendidos</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></div><b>Recordatorio el día anterior</b><p>Botones «Iré», «Cambiar», «Cancelar».</p><span class="win">→ menos no presentadas</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.5 5.8L4 16M4 20v-4h4"/></svg></div><b>Cambia o cancela con un toque</b><p>El bot ofrece solo horas realmente libres.</p><span class="win">→ el hueco liberado se vuelve a vender</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3"/></svg></div><b>Reserva dentro del bot</b><p>Un servicio nuevo en un par de toques: el bot ya conoce a la clienta.</p><span class="win">→ citas repetidas sin llamadas</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg></div><b>Responde a cualquier hora</b><p>Servicios, dirección y horario, de noche y en festivos.</p><span class="win">→ ninguna clienta espera respuesta</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20a8 8 0 0 1 16 0"/></svg></div><b>Contacto con Gaby</b><p>¿Necesita a una persona? El mensaje le llega a ella y la clienta ve la respuesta en el mismo chat.</p><span class="win">→ tu teléfono personal sigue privado</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><b>«Toca renovar»</b><p>Pasado el tiempo habitual para uñas o cejas, el bot la invita a volver con un enlace de reserva.</p><span class="win">→ citas repetidas sin tener que acordarte</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/></svg></div><b>La regla de cancelación, a la vista</b><p>Las 24 horas de antelación y el 50 % por no presentarse aparecen en el formulario y en la confirmación.</p><span class="win">→ menos cancelaciones tardías</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l8 4V6L7 10zM18.5 9.5a4 4 0 0 1 0 5"/></svg></div><b>Ofertas y promociones</b><p>Escribes un mensaje y las clientas lo reciben en el bot. Con un toque lo desactivan.</p><span class="win">→ los huecos libres se llenan</span></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><b>Opinión tras la visita</b><p>Las clientas contentas reciben una invitación a dejar una reseña en Google; las descontentas te escriben directamente.</p><span class="win">→ crecen las reseñas y los problemas quedan en privado</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="assistant">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Asistente inteligente (IA)</p><h2>Responde como una recepcionista que se sabe tu lista de servicios de memoria</h2></div>
+    <div class="g2 asst">
+      <div class="tg rv">
+        <div class="bar"><span class="av">G</span>Gaby·s Studio · asistente (ejemplo)</div>
+        <div class="msg me">¿Dónde estáis?</div>
+        <div class="msg bot"><small>Asistente</small>Estamos en C. Virgen de la Paloma 20, bajo 2, Torrevieja. También puedes llamar al +34 673 29 72 48.</div>
+        <div class="msg me">¿Cuánto cuesta una manicura?</div>
+        <div class="msg bot"><small>Asistente</small>El precio está a confirmar. Se lo paso a Gaby para que te lo diga.</div>
+        <div class="msg me">¿Puedo cambiar mi cita?</div>
+        <div class="msg bot"><small>Asistente</small>Claro, pulsa «Cambiar» y elige una hora libre. Hazlo con al menos 24 horas de antelación.</div>
+      </div>
+      <div class="card rv">
+        <ul class="list">
+          <li><b>Responde al instante</b>, a cualquier hora, en español y en inglés.</li>
+          <li><b>Conoce tus servicios:</b> uñas, cejas y pestañas, rostro y cuerpo. Toma los datos de tu lista de servicios y no se inventa nada.</li>
+          <li><b>No te sustituye donde hace falta una persona.</b> Si alguien pide hablar con Gaby, tiene una queja o una duda sobre un resultado, te pasa el chat al instante.</li>
+          <li><b>Tú respondes en el mismo chat.</b> La clienta ve tu respuesta en el bot y tu número personal sigue privado.</li>
+          <li><b>Lo ajustamos a ti:</b> el tono y lo que responde sola.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="policy">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Regla de cancelación</p><h2>Una regla clara, visible desde el primer toque</h2></div>
+    <div class="pol">
+      <div class="polcard rv"><span>Política de cancelación</span><b>Cancela con al menos 24 horas de antelación</b><p>La no presentación se cobra el 50 %.</p></div>
+      <div class="rv">
+        <ul class="list">
+          <li><b>En el formulario de reserva:</b> la clienta ve la regla antes de pulsar «Reservar».</li>
+          <li><b>En la confirmación y el recordatorio:</b> las mismas palabras y un botón «Cancelar».</li>
+          <li><b>Menos horas vacías:</b> el hueco liberado vuelve a ponerse a la venta.</li>
+          <li><b>La regla es tuya:</b> el plazo y el porcentaje se fijan en tus textos y se pueden cambiar.</li>
+        </ul>
+        <div class="row"><a class="btn" href="demo/index.html">Ver el formulario de reserva</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="owner">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Para ti</p><h2>Tu panel de control: simplemente Telegram</h2></div>
+    <div class="g4">
+      <div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><b>Reservas nuevas al instante</b><p>Con nombre, teléfono y origen, marcadas como «nueva» o «clienta habitual».</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg></div><b>La agenda de mañana cada tarde</b><p>Un resumen de las citas de mañana y a quién conviene llamar para recordárselo.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg></div><b>Tu horario con botones</b><p>Días, horas, pausa, día especial, festivos. Las clientas solo ven el horario real.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/></svg></div><b>Sin solapamientos</b><p>Manicura, pestañas o masaje: el sistema bloquea el tiempo que necesita cada servicio.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg></div><b>¿Cambias tu horario? Te avisamos</b><p>Si ya hay reservas en el nuevo horario, te las mostramos y ofrecemos a las clientas un cambio con un toque.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v8M8 12h8"/></svg></div><b>Reserva por teléfono</b><p>Añades a una clienta a mano en pocos toques y queda en el mismo diario.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.5l2.7 2.7L16 9.5"/></svg></div><b>«Vino / no vino»</b><p>Un botón tras la visita: la clienta recibe una petición de opinión y las no presentadas entran en las estadísticas.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l8 4V6L7 10zM18.5 9.5a4 4 0 0 1 0 5"/></svg></div><b>Promociones con un clic</b><p>Escribes el texto, ves la vista previa y pulsas «Enviar».</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></svg></div><b>Datos desde el primer día</b><p>De dónde llegan las reservas y cuántas se confirman y se cumplen.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 4v16M12 9h4"/></svg></div><b>Diario exportable</b><p>Con un toque te llega la tabla de todas las reservas: se abre en Excel y Google Sheets.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2zM9 9h6M9 13h6M9 17h3"/></svg></div><b>Resumen semanal</b><p>Cada domingo un informe breve: qué ha funcionado y dónde se pierde tiempo.</p></div>
+<div class="card item rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/></svg></div><b>Tus datos son tuyos</b><p>Las reservas y los contactos de las clientas se quedan en tu propio diario.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Orden y seguridad</p><h2>Todas las reservas siempre en un lugar claro</h2></div>
+    <div class="g2 jr">
+      <div class="browser rv"><div class="dots"><i></i><i></i><i></i></div><img src="demo/shots/shot-journal-s.png" alt="Diario de reservas: tabla con filtros" width="880" height="874" loading="lazy"></div>
+      <div class="card rv">
+        <ul class="list">
+          <li><b>Un solo diario para todo:</b> reservas de la web, del bot y las que añades tú.</li>
+          <li><b>Se abre como tabla</b> en ordenador y móvil, con filtros por día y estado, y exportación a Excel y Google Sheets con un clic.</li>
+          <li><b>Los datos son tuyos.</b> Aunque Telegram falle, tus reservas y los contactos de tus clientas siguen en tu diario.</li>
+          <li><b>No se pierde nada</b> si cambias de móvil: el historial se queda contigo.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row rv" style="justify-content:center"><a class="btn" href="demo/journal.html">Ver cómo queda</a></div>
+  </div>
+</section>
+
+<section class="alt" id="included">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Oferta</p><h2 data-t="offer.includesTitle">Qué incluye</h2></div>
+    <div class="g4">
+      <div class="card item rv"><b>1</b><p data-t="offer.includes.0">Web de reservas en el idioma del salón</p></div>
+<div class="card item rv"><b>2</b><p data-t="offer.includes.1">Diseño adaptado a la marca del salón</p></div>
+<div class="card item rv"><b>3</b><p data-t="offer.includes.2">Reserva online para tus clientas</p></div>
+<div class="card item rv"><b>4</b><p data-t="offer.includes.3">Diario de reservas</p></div>
+<div class="card item rv"><b>5</b><p data-t="offer.includes.4">Bots de Telegram para clientas y profesionales</p></div>
+<div class="card item rv"><b>6</b><p data-t="offer.includes.5">Recordatorios de citas</p></div>
+<div class="card item rv"><b>7</b><p data-t="offer.includes.6">Conexión del dominio</p></div>
+<div class="card item rv"><b>8</b><p data-t="offer.includes.7">Formación del equipo</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Plan</p><h2 data-t="offer.stepsTitle">Pasos y plazos</h2><p class="lead" data-t="offer.stepsTerm">Plazo: 3–4 semanas</p></div>
+    <div class="steps">
+      <div class="card rv"><b data-t="offer.steps.0.t">Descubrimiento</b><p data-t="offer.steps.0.d">Recogemos los datos del salón: servicios, profesionales, horario, marca.</p></div>
+<div class="card rv"><b data-t="offer.steps.1.t">Diseño y configuración</b><p data-t="offer.steps.1.d">Adaptamos la web a tu marca y configuramos reservas y bots.</p></div>
+<div class="card rv"><b data-t="offer.steps.2.t">Revisión</b><p data-t="offer.steps.2.d">Probamos juntas la reserva, el diario y las notificaciones.</p></div>
+<div class="card rv"><b data-t="offer.steps.3.t">Lanzamiento y formación</b><p data-t="offer.steps.3.d">Conectamos el dominio, formamos al equipo y te entregamos los accesos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">Precio</p><h2 data-t="offer.priceTitle">Precio a convenir</h2></div>
+    <div class="pr2 rv">
+      <div class="card"><span data-t="offer.priceSetup">Puesta en marcha</span><b data-t="offer.priceSetupVal">desde 50 €</b></div>
+      <div class="card"><span data-t="offer.priceSupport">Soporte</span><b data-t="offer.priceSupportVal">desde 20 € al mes</b></div>
+    </div>
+    <p class="note rv" data-t="offer.priceLine">Desde 50 € por la puesta en marcha y desde 20 € al mes de soporte. Precio a convenir</p>
+    <p class="note rv" data-t="offer.priceNote">El coste final se acuerda de forma individual, según el alcance del trabajo.</p>
+    <div class="g2" style="margin-top:22px">
+      <div class="card rv">
+        <h3 style="margin-bottom:14px" data-t="offer.pilotTitle">Sin compromiso, 3–4 semanas</h3>
+        <ul class="list">
+          <li><b>Precio:</b> acordado contigo antes de empezar.</li>
+          <li><b>Por tu parte:</b> servicios y horarios al día, y unos minutos a la semana para darnos tu opinión.</li>
+          <li><b>Salida:</b> puedes volver a tu forma de trabajar anterior en cualquier momento; el diario se queda contigo.</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3 style="margin-bottom:14px">Lo que consigues al final</h3>
+        <ul class="list">
+          <li>Menos no presentadas y menos clientas perdidas.</li>
+          <li>Los huecos libres del diario se llenan solos.</li>
+          <li>Datos: cuántas reservas entran y cuántas clientas vuelven.</li>
+          <li>Una decisión: quedarte con el sistema, ampliarlo o volver atrás.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="contact">
+  <div class="wrap rv">
+    <p class="eyebrow">Y ahora, ¿qué?</p>
+    <h2 data-t="offer.ctaTitle">¿Hablamos de tu salón?</h2>
+    <p class="lead" data-t="offer.ctaText">Escríbenos y te preparamos enseguida un presupuesto y un plan de lanzamiento.</p>
+    <div class="contact"><span>Teléfono: <a href="tel:+34673297248">+34 673 29 72 48</a></span><span>Facebook: <a href="https://facebook.com/gabysstudiotorrevieja" target="_blank" rel="noopener">facebook.com/gabysstudiotorrevieja</a></span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=C.+Virgen+de+la+Paloma+20+Torrevieja" target="_blank" rel="noopener">C. Virgen de la Paloma 20, bajo 2, Torrevieja</a></span></div>
+    <div class="row" style="justify-content:center"><a class="btn" href="demo/index.html">Volver a la web de reservas</a></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Página preparada en exclusiva para Gaby·s Studio · <a href="tel:+34673297248">+34 673 29 72 48</a> · <a href="https://facebook.com/gabysstudiotorrevieja" target="_blank" rel="noopener">Facebook</a> · Torrevieja · precios y horarios a confirmar</div></footer>
+
+<script>
+const v = id => +document.getElementById(id).value || 0
+const eur = n => Math.round(n).toLocaleString('es-ES')
+const calc = () => {
+  const r1 = v('a') * 4.3 * v('b') / 100 * v('c') / 100 * v('e')
+  const r2 = v('d') * v('e')
+  document.getElementById('r1').textContent = eur(r1)
+  document.getElementById('r2').textContent = eur(r2)
+  document.getElementById('rt').textContent = eur(r1 + r2)
+}
+document.querySelectorAll('.calc input').forEach(x => x.oninput = calc)
+calc()
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 }) : null
+document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'))
+</script>
+</body>
+</html>

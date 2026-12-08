@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Diario de reservas — demo</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<script src="journal-demo.js"></script>
+<style>
+:root { --card: var(--surface); --ink: var(--text); --acc: var(--accent); --acc-d: var(--accent-dark); --soft: var(--surface-2); --serif: var(--font-head); --sans: var(--font-body); --r: var(--radius); --r-sm: var(--radius-sm); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--sans); padding: 24px clamp(16px, 4vw, 48px) 48px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: end; margin-bottom: 18px; }
+h1 { font-family: var(--serif); font-size: 34px; }
+.sub { color: var(--muted); font-size: 14px; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.kpi div { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 16px; min-width: 120px; }
+.kpi b { display: block; font-family: var(--serif); font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+.seg { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 3px; }
+.seg button { border: 0; background: none; padding: 7px 14px; border-radius: var(--r-sm); font: inherit; cursor: pointer; }
+.seg button.on { background: var(--ink); color: var(--card); }
+select, input { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font: inherit; color: var(--ink); }
+.btn { height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--r-sm); background: var(--ink); color: var(--card); text-decoration: none; margin-left: auto; }
+.wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+table { width: 100%; border-collapse: collapse; min-width: 860px; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); }
+td { padding: 12px 14px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td small { display: block; color: var(--muted); }
+.st { display: inline-block; padding: 3px 10px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.st.new { background: var(--soft); color: var(--acc-d); }
+.st.confirmed { background: color-mix(in srgb, var(--ok) 16%, var(--card)); color: var(--ok); }
+.st.done { background: color-mix(in srgb, var(--acc) 14%, var(--card)); color: var(--acc-d); }
+.st.noshow { background: color-mix(in srgb, var(--err) 15%, var(--card)); color: var(--err); }
+.st.cancelled { background: var(--soft); color: var(--muted); }
+.empty { padding: 40px; text-align: center; color: var(--muted); }
+a { color: var(--acc-d); }
+.demo-bar { background: var(--ink); color: var(--card); font-size: 13px; line-height: 1.4; padding: 9px 16px; text-align: center; margin: -24px calc(-1 * clamp(16px, 4vw, 48px)) 18px; }
+.demo-bar a { color: var(--card); font-weight: 600; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="demo-bar">Versión demo del diario con reservas ficticias. Todo funciona: filtros, búsqueda y descarga a Excel. <a href="../index.html#journal">← Volver a la presentación</a></div>
+<header>
+  <div><h1>Diario de reservas</h1><p class="sub">Todas las reservas de Gaby·s Studio en un solo lugar: web, Facebook y altas manuales del estudio</p></div>
+  <a class="btn" id="csv" href="api/journal.csv">Descargar a Excel</a>
+</header>
+<div class="kpi" id="kpi"></div>
+<div class="bar">
+  <div class="seg" id="per"><button data-p="today">Hoy</button><button data-p="week">7 días</button><button data-p="all" class="on">Todo</button></div>
+  <select id="ms"><option value="">Todas las profesionales</option></select>
+  <select id="stt"><option value="">Todos los estados</option><option value="new">Nueva</option><option value="confirmed">Confirmada</option><option value="done">Realizada</option><option value="noshow">No presentada</option><option value="cancelled">Cancelada</option></select>
+  <input id="q" type="search" placeholder="Nombre o teléfono">
+</div>
+<div class="wrap"><table><thead><tr><th>Fecha</th><th>Profesional</th><th>Servicio</th><th>Clienta</th><th>Estado</th><th>Origen</th><th>Bot</th></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="empty" hidden>No hay reservas con estos criterios</div></div>
+<script>
+const $ = id => document.getElementById(id)
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const pad = n => String(n).padStart(2, '0')
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+let per = 'all'
+const SRC = { facebook: 'Facebook', link: 'Web', bot: 'Por el bot', admin: 'Alta manual', phone: 'Teléfono' }
+const qs = () => {
+  const p = new URLSearchParams()
+  const t = new Date()
+  if (per === 'today') { p.set('from', ymd(t)); p.set('to', ymd(t)) }
+  if (per === 'week') { p.set('from', ymd(t)); p.set('to', ymd(new Date(t.getTime() + 6 * 864e5))) }
+  if ($('ms').value) p.set('master', $('ms').value)
+  if ($('stt').value) p.set('status', $('stt').value)
+  if ($('q').value.trim()) p.set('q', $('q').value.trim())
+  return p.toString()
+}
+const load = async () => {
+  const r = await fetch(`api/journal?${qs()}`)
+  const { rows, masters } = await r.json()
+  if ($('ms').options.length === 1) masters.forEach(m => $('ms').add(new Option(m.name, m.id)))
+  $('csv').href = `api/journal.csv?${qs()}`
+  const n = s => rows.filter(x => x.status === s).length
+  $('kpi').innerHTML = [['Total', rows.length], ['Pendientes', n('new') + n('confirmed')], ['Realizadas', n('done')], ['No presentadas', n('noshow')], ['Canceladas', n('cancelled')]].map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')
+  $('empty').hidden = rows.length > 0
+  $('tb').innerHTML = rows.slice().sort((a, b) => a.start_at - b.start_at).map(r => `<tr><td><b>${esc(r.day.slice(8))}/${esc(r.day.slice(5, 7))}</b> ${esc(r.time)}<small>${r.min} min</small></td><td>${esc(r.master)}</td><td>${esc(r.service)}<small>${esc(r.price)}${/^[\d.,]+$/.test(String(r.price)) ? ' €' : ''}</small></td><td>${esc(r.name)}<small>${esc(r.phone)}</small></td><td><span class="st ${esc(r.status)}">${esc(r.statusEs)}</span></td><td>${esc(SRC[r.src] || r.src || 'Web')}</td><td>${r.bot ? '✓' : '—'}</td></tr>`).join('')
+}
+$('per').onclick = e => { const b = e.target.closest('button'); if (!b) return; per = b.dataset.p; document.querySelectorAll('#per button').forEach(x => x.classList.toggle('on', x === b)); load() }
+;['ms', 'stt'].forEach(id => $(id).onchange = load)
+$('q').oninput = load
+load()
+setInterval(load, 15000)
+</script>
+</body>
+</html>
